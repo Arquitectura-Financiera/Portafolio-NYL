@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Portafolio NYL · AF</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2333;
+    --border: #2d3748;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --green: #2ea043;
+    --green-soft: #1a3a26;
+    --teal: #0e7490;
+    --teal-soft: #0c2e3a;
+    --purple: #7c3aed;
+    --purple-soft: #2d1b54;
+    --orange: #ea580c;
+    --orange-soft: #3a1a0a;
+    --accent: #58a6ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 430px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 20px 20px 0;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+  }
+  .brand span { color: var(--muted); font-size: 12px; font-family: 'DM Mono', monospace; display: block; }
+  .brand-agent {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .brand-agent a {
+    color: #25d366;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .brand-agent a:active { opacity: 0.7; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  .tab {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab.all { border-color: var(--accent); color: var(--accent); }
+  .tab.all.active { background: var(--accent); color: #000; }
+  .tab.prot { border-color: var(--green); color: var(--green); }
+  .tab.prot.active { background: var(--green); color: #fff; }
+  .tab.pa { border-color: var(--teal); color: var(--teal); }
+  .tab.pa.active { background: var(--teal); color: #fff; }
+  .tab.ahorro { border-color: var(--purple); color: var(--purple); }
+  .tab.ahorro.active { background: var(--purple); color: #fff; }
+  .tab.retiro { border-color: var(--orange); color: var(--orange); }
+  .tab.retiro.active { background: var(--orange); color: #fff; }
+  .tab.coberturas { border-color: var(--muted); color: var(--muted); }
+  .tab.coberturas.active { background: var(--muted); color: #000; }
+
+  /* MAIN */
+  .main { padding: 16px 16px 100px; }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 16px 0 10px;
+  }
+
+  /* PRODUCT CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .card:active { transform: scale(0.98); }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .card-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .card-name {
+    font-weight: 700;
+    font-size: 15px;
+    flex: 1;
+  }
+  .card-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .card-tagline {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 0 16px 14px;
+    line-height: 1.5;
+  }
+  .card-chevron {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 0 16px 10px;
+    text-align: right;
+  }
+
+  /* Colores por tipo */
+  .prot-color { background: var(--green); }
+  .pa-color { background: var(--teal); }
+  .ahorro-color { background: var(--purple); }
+  .retiro-color { background: var(--orange); }
+
+  .prot-badge { background: var(--green-soft); color: var(--green); }
+  .pa-badge { background: var(--teal-soft); color: var(--teal); }
+  .ahorro-badge { background: var(--purple-soft); color: #a78bfa; }
+  .retiro-badge { background: var(--orange-soft); color: #fb923c; }
+
+  .card.prot:hover, .card.prot.open { border-color: var(--green); }
+  .card.pa:hover, .card.pa.open { border-color: var(--teal); }
+  .card.ahorro:hover, .card.ahorro.open { border-color: var(--purple); }
+  .card.retiro:hover, .card.retiro.open { border-color: var(--orange); }
+
+  /* DETAIL PANEL */
+  .detail {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+    animation: slideDown 0.2s ease;
+  }
+  .detail.open { display: block; }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .detail-section { margin-top: 14px; }
+  .detail-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .detail-value {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .detail-value strong { color: var(--accent); font-weight: 600; }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .pill.free { background: rgba(46,160,67,0.12); color: var(--green); border-color: var(--green-soft); }
+  .pill.paid { background: rgba(88,166,255,0.1); color: var(--accent); border-color: rgba(88,166,255,0.2); }
+
+  .situacion-item {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--surface2);
+    display: flex;
+    gap: 8px;
+  }
+  .situacion-item:last-child { border-bottom: none; }
+  .situacion-item::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+  /* COBERTURAS TABLE */
+  .cov-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .cov-group-header {
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cov-row {
+    display: flex;
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .cov-abr {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    min-width: 56px;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .cov-def {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* EMPTY STATE */
+  .empty { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
+
+  /* DATA ROW */
+  .data-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--surface2);
+    font-size: 12px;
+  }
+  .data-row:last-child { border-bottom: none; }
+  .data-key { color: var(--muted); }
+  .data-val { color: var(--text); font-weight: 500; text-align: right; max-width: 55%; }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .search-box input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 13px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    width: 100%;
+  }
+  .search-box input::placeholder { color: var(--muted); }
+  .search-icon { color: var(--muted); font-size: 14px; }
+
+  /* TOOLTIP MODAL */
+  .tooltip-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 999;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 12px 24px;
+  }
+  .tooltip-overlay.show { display: flex; animation: fadeIn 0.15s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .tooltip-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px 20px 24px;
+    animation: slideUp 0.2s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .tooltip-abr {
+    font-family: 'DM Mono', monospace;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .tooltip-grupo {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+  }
+  .tooltip-def {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 18px;
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+  }
+  .tooltip-close {
+    width: 100%;
+    padding: 11px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .tooltip-close:active { background: var(--border); }
+  .pill { cursor: pointer; }
+  .pill:active { opacity: 0.7; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="brand">
+      Portafolio NYL
+      <span>Arquitectura Financiera · Referencia interna</span>
+      <div class="brand-agent">
+        Información elaborada por Juan Manuel Andrade · Agente de Seguros NYLSM<br>
+        <a href="https://wa.me/524424533335" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          +52 442 453 3335
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <div class="tab all active" onclick="setTab('all', this)">Todos</div>
+    <div class="tab prot" onclick="setTab('prot', this)">Protección</div>
+    <div class="tab pa" onclick="setTab('pa', this)">Prot. + Ahorro</div>
+    <div class="tab ahorro" onclick="setTab('ahorro', this)">Ahorro</div>
+    <div class="tab retiro" onclick="setTab('retiro', this)">Retiro</div>
+    <div class="tab coberturas" onclick="setTab('coberturas', this)">Coberturas</div>
+  </div>
+</div>
+
+<div class="main" id="main"></div>
+
+<!-- TOOLTIP MODAL -->
+<div class="tooltip-overlay" id="tooltip-overlay" onclick="closeTooltip()">
+  <div class="tooltip-box" onclick="event.stopPropagation()">
+    <div class="tooltip-abr" id="tt-abr"></div>
+    <div class="tooltip-grupo" id="tt-grupo"></div>
+    <div class="tooltip-def" id="tt-def"></div>
+    <button class="tooltip-close" onclick="closeTooltip()">Cerrar</button>
+  </div>
+</div>
+
+<script>
+const products = [
+  {
+    id: 'star-temporal',
+    name: 'Star Temporal',
+    type: 'prot',
+    label: 'Protección',
+    tagline: 'Protección por fallecimiento a bajo costo durante un tiempo determinado.',
+    para_que: 'Cuando hay necesidad de protección temporal con presupuesto limitado o compromisos financieros activos (hipoteca, deudas).',
+    situaciones: [
+      'Necesidad de protección temporal',
+      'Recursos limitados para seguro con ahorro',
+      'Recursos disponibles pero con otros gastos importantes'
+    ],
+    cobertura_basica: 'Fallecimiento: suma asegurada a beneficiarios.',
+    planes: ['1 año renovable', '5 años renovable', '10 años', '20 años', 'Hasta edad 65'],
+    moneda: 'Dólares y UDI (solo T-10 y T-20)',
+    sa_minima: 'USD 30,000 (normal) / USD 150,000 (preferente)',
+    edades: '12 a 80 años',
+    valores: 'Genera a partir de 3ª anualidad: Valor en Efectivo, Prorrogado, Saldado (excepto T-1)',
+    descuentos: 'Mujer: 3 años. No fumador: 2 años. Por volumen SA.',
+    free: ['AV', 'BAM'],
+    paid: ['BMA', 'DI', 'BIT', 'BAIT', 'AVE CP'],
+    contratante: 'Persona física o moral'
+  },
+  {
+    id: 'se-adapta',
+    name: 'Se Adapta',
+    type: 'prot',
+    label: 'Protección',
+    tagline: 'Temporal renovable a 5 años con opción de conversión a seguro permanente desde el 3er año.',
+    para_que: 'Prospectos en etapa inicial de construcción patrimonial que hoy no tienen presupuesto completo pero lo tendrán pronto. Puerta de entrada a un producto definitivo.',
+    situaciones: [
+      'Etapa de crecimiento patrimonial',
+      'Empiezan con lo básico, escalarán en 2-3 años',
+      'Sin liquidez hoy, pero proyección positiva'
+    ],
+    cobertura_basica: 'Fallecimiento: suma asegurada a beneficiarios.',
+    planes: ['5 años renovable hasta 65'],
+    moneda: 'Dólar y UDI',
+    sa_minima: 'USD 30,000 / UDI 100,000',
+    edades: '12 a 60 años',
+    valores: 'No genera valores garantizados',
+    descuentos: 'Tarifa diferenciada por riesgo. Descuento por volumen SA.',
+    free: ['AV', 'BAM'],
+    paid: ['BIT (oblig.)', 'BAIT', 'BMA', 'AVE CP'],
+    contratante: 'Persona física o moral',
+    beneficio_extra: 'Conversión sin suscripción a: Star Dotal, Orvi 99, Vida Mujer, Realiza, Objetivo Vida, Nuevo Plenitud, Imagina Ser. Descuento primer año al convertir.'
+  },
+  {
+    id: 'orvi-99',
+    name: 'Orvi 99',
+    type: 'prot',
+    label: 'Protección',
+    tagline: 'Protección vitalicia por fallecimiento con periodo de pago limitado. Pagos fijos, cobertura de por vida.',
+    para_que: 'Profesionistas o empresarios con dependientes económicos en etapa productiva pico. Cierra el riesgo de vida de manera definitiva y estratégica.',
+    situaciones: [
+      'Dependientes económicos activos',
+      'Etapa de máxima productividad profesional',
+      'Planeación patrimonial a largo plazo',
+      'Quieren proteger a la familia independientemente de cualquier escenario'
+    ],
+    cobertura_basica: 'Fallecimiento vitalicio: suma asegurada a beneficiarios.',
+    planes: ['6 pagos', '10 pagos', '15 pagos', '20 pagos', 'Hasta edad 60', 'Todos los pagos'],
+    moneda: 'Dólar y UDI',
+    sa_minima: 'USD 40,000 (6p) / USD 30,000 (otros)',
+    edades: '12 a 80 años (varía por plan)',
+    valores: 'Genera a partir de 3ª anualidad: Valor en Efectivo, Prorrogado, Saldado',
+    descuentos: 'Mujer: 3 años. No fumador: 2 años. Salud preferente disponible. Por volumen SA.',
+    free: ['AV', 'BAM'],
+    paid: ['BMA', 'DI', 'BIT', 'BAIT', 'BITAE', 'Adapta', 'AVE / AVE CP'],
+    contratante: 'Persona física o moral',
+    contratacion: 'Individual o mancomunada'
+  },
+  {
+    id: 'mio',
+    name: 'Mío',
+    type: 'pa',
+    label: 'Prot. + Ahorro',
+    tagline: 'Seguro flexible para adultos jóvenes: alta protección por invalidez, cobertura creciente por fallecimiento y metas de ahorro configurable a corto plazo.',
+    para_que: 'Adultos jóvenes solteros o sin hijos que priorizan proteger su ingreso ante invalidez, quieren construir ahorro con meta específica y la protección por muerte es secundaria.',
+    situaciones: [
+      'Adultos jóvenes solteros o con pareja, sin hijos',
+      'Buscan productos flexibles acordes a su estilo de vida',
+      'Metas de ahorro a corto plazo (3-10 años)',
+      'Sensibles a invalidez más que a fallecimiento'
+    ],
+    cobertura_basica: 'Universal Simple Vitalicio + Cobertura Creciente Temporal 65 + BAIT 65 por invalidez. Ahorro con metas configurables 3-7 o 10 años.',
+    planes: ['Prima Protección + Prima Ahorro (50/50 mínimo)'],
+    moneda: 'UDI',
+    sa_minima: 'Prima mínima: 1,700 UDI protección + 1,700 UDI ahorro',
+    edades: '18 a 55 años',
+    valores: 'Valor en efectivo',
+    descuentos: 'No aplica',
+    free: ['AV', 'BAM'],
+    paid: [],
+    contratante: 'Persona física individual'
+  },
+  {
+    id: 'realiza',
+    name: 'Realiza',
+    type: 'pa',
+    label: 'Prot. + Ahorro',
+    tagline: 'Protección + ahorro de largo plazo con rendimientos vinculados a fondos de inversión. Para quien tolera volatilidad y quiere crecer excedentes.',
+    para_que: 'Cliente con buena educación financiera, excedentes disponibles y disposición a exposición de mercado. La protección es consecuencia, el objetivo principal es rendimiento de largo plazo.',
+    situaciones: [
+      'Buena administración financiera personal',
+      'Excedentes disponibles para invertir',
+      'Buscan ahorro a largo plazo con rendimientos',
+      'Tolerancia al riesgo y conciencia de volatilidad'
+    ],
+    cobertura_basica: 'Fallecimiento: suma asegurada + valor de fondos a beneficiarios.',
+    planes: ['Prima Básica + Prima Planeada + Aportaciones Adicionales opcionales'],
+    moneda: 'Dólar y UDI',
+    sa_minima: 'USD 50,000 / UDI 150,000',
+    edades: '18 a 80 años',
+    valores: 'Valor en efectivo = saldo fondos menos % prima básica según antigüedad',
+    descuentos: 'Tarifas diferenciadas por riesgo (mujer/hombre, fumador/no fumador)',
+    free: ['AV', 'BAM'],
+    paid: ['BIT', 'BAIT', 'BMA', 'Adapta', 'BIT Adapta'],
+    contratante: 'Persona física individual'
+  },
+  {
+    id: 'objetivo-vida',
+    name: 'Objetivo Vida',
+    type: 'pa',
+    label: 'Prot. + Ahorro',
+    tagline: 'Protección vitalicia + ahorro dirigido a metas específicas con rendimiento mínimo garantizado. Ideal para conservadores con ingresos extraordinarios esporádicos.',
+    para_que: 'Prospecto joven con metas claras (enganche de casa, educación, negocio) y poca tolerancia al riesgo. Quiere certeza de rendimiento mínimo + seguro vitalicio como estructura base.',
+    situaciones: [
+      'Jóvenes con metas específicas de ahorro',
+      'Poca o nula tolerancia al riesgo',
+      'Ingresos estables + ingresos extraordinarios esporádicos',
+      'No quieren exponer el ahorro a volatilidad'
+    ],
+    cobertura_basica: 'Fallecimiento creciente (SA + fondo) o nivelado (solo SA). Seguro de vida vitalicio.',
+    planes: ['El cliente elige monto y plazo según meta'],
+    moneda: 'Dólar y UDI',
+    sa_minima: 'USD 30,000 / UDI 100,000',
+    edades: '18 a 70 años',
+    valores: 'Valor en efectivo = saldo fondo menos % prima básica según antigüedad',
+    descuentos: 'Tarifas iguales para todos los riesgos. Mortalidad preferencial desde USD 150,000+.',
+    free: ['AV', 'BAM'],
+    paid: ['BIT / BITC (oblig.)', 'BAIT', 'BMA', 'DI', 'Adapta', 'BIT Adapta'],
+    contratante: 'Persona física o moral',
+    rendimiento: '2% mínimo garantizado USD · 1% mínimo garantizado UDI'
+  },
+  {
+    id: 'legado',
+    name: 'Legado',
+    type: 'pa',
+    label: 'Prot. + Ahorro',
+    tagline: 'Alta protección vitalicia + crecimiento de activos para transferencia patrimonial generacional. Ticket alto, perfil patrimonial consolidado.',
+    para_que: 'Empresarios o profesionistas con patrimonio consolidado que buscan estrategia de transferencia de riqueza eficiente en términos fiscales. No es el primer nivel, es el nivel de consolidación.',
+    situaciones: [
+      'Alto estatus económico, buscan mantenerlo',
+      'Quieren transferir riqueza por generaciones',
+      'Necesitan estrategias fiscales de transferencia patrimonial'
+    ],
+    cobertura_basica: 'Fallecimiento: SA a beneficiarios. Supervivencia a 100 años: valor del fondo.',
+    planes: ['Prima única o pagos programados'],
+    moneda: 'Dólar y Pesos',
+    sa_minima: 'USD 500,000 / MXN 6,500,000',
+    edades: '18 a 80 años',
+    valores: 'Valor en efectivo = Fondo Legado menos cargos por rescate',
+    descuentos: 'Diferenciado por riesgo (implícito mujer/no fumador)',
+    free: ['AV', 'BAM'],
+    paid: [],
+    contratante: 'Persona física o moral'
+  },
+  {
+    id: 'segubeca',
+    name: 'SeguBeca',
+    type: 'ahorro',
+    label: 'Ahorro',
+    tagline: 'Seguro de educación universitaria garantizado. El ahorro está asegurado aunque los padres falten. Sin retención de impuestos al vencimiento.',
+    para_que: 'Padres con hijos pequeños que quieren garantizar la educación universitaria independientemente de lo que pase con los padres. El ahorro es irrevocable en su destino.',
+    situaciones: [
+      'Padres con hijos pequeños',
+      'Preocupados por financiar educación universitaria',
+      'Quieren protección ante imprevistos + ahorro a mediano plazo'
+    ],
+    cobertura_basica: 'Supervivencia (hijo 18 años): entrega SA. Fallecimiento contratante: SA fallecimiento + SA ahorro al cumplir 18. Fallecimiento menor: primas o SA según edad.',
+    planes: ['Plazo hasta que menor cumpla 18 años'],
+    moneda: 'Dólar y UDI',
+    sa_minima: 'USD 10,000 / UDI 30,000',
+    sa_maxima: 'USD 250,000 / UDI 700,000',
+    edades: 'Menor: 0-13 años · Contratante: 18-70 años',
+    valores: 'Genera desde 3ª anualidad: Valor en Efectivo y Dotal Puro',
+    descuentos: 'Por sexo, no fumador y salud preferente (para cobertura contratante)',
+    free: ['AV', 'BAM'],
+    paid: ['CPA / CPAOV / Adapta (oblig.)', 'PIM (oblig.)', 'BAIT', 'BMA', 'DI', 'AVE', 'CGC', 'DES', 'PII'],
+    contratante: 'Persona física (individual o mancomunada)'
+  },
+  {
+    id: 'vida-mujer',
+    name: 'Vida Mujer',
+    type: 'ahorro',
+    label: 'Ahorro',
+    tagline: 'Seguro diseñado para mujeres: protección por cáncer femenino, ahorro periódico con dotales parciales y beneficio por eventos de vida (matrimonio, maternidad).',
+    para_que: 'Mujeres independientes con ingresos propios que quieren un instrumento que combine protección específica de salud femenina + ahorro a 20 años + liquidez periódica.',
+    situaciones: [
+      'Mujeres independientes y previsoras',
+      'Preocupadas por salud y familia',
+      'Buscan metas a corto y mediano plazo',
+      'Quieren respaldo de compañía sólida'
+    ],
+    cobertura_basica: 'Supervivencia: pagos parciales 20 años = 115% SA. Fallecimiento: SA a beneficiarios.',
+    planes: ['Plan a 20 años con pagos del 5% desde año 5'],
+    moneda: 'Dólar y UDI',
+    sa_minima: 'USD 10,000 / UDI 35,000',
+    edades: '18 a 55 años',
+    valores: 'Genera desde 3ª anualidad: Valor en Efectivo, Saldado, Prorrogado',
+    descuentos: 'Diferenciadas por riesgo de salud y sexo. 3 rangos por volumen.',
+    free: ['AV', 'BAM'],
+    paid: ['BITC (oblig.)', 'PCF (oblig.)', 'PEP', 'CLP', 'PII', 'CPV', 'BIT', 'BAIT', 'BITAE', 'BMA', 'DI', 'Adapta', 'AVE'],
+    contratante: 'Persona física individual'
+  },
+  {
+    id: 'star-dotal',
+    name: 'Star Dotal',
+    type: 'ahorro',
+    label: 'Ahorro',
+    tagline: 'Ahorro garantizado a plazo fijo + protección por fallecimiento. El cliente sabe exactamente cuánto recibirá al vencimiento. Cero riesgo de mercado.',
+    para_que: 'Cliente conservador con meta clara y plazo definido. No quiere exposición a mercado. Sabe cuánto necesita para una meta específica y quiere garantía contractual de recibirlo.',
+    situaciones: [
+      'Buscan protección + ahorro garantizado',
+      'Tienen meta específica con plazo definido',
+      'No toleran riesgo de mercado'
+    ],
+    cobertura_basica: 'Supervivencia: SA al vencimiento del plazo. Fallecimiento: SA a beneficiarios.',
+    planes: ['5 años', '10 años', '15 años', '20 años'],
+    moneda: 'Dólar y UDI',
+    sa_minima: 'USD 15,000 / UDI 60,000-65,000 (según plazo)',
+    edades: '12 a 70 años (varía por moneda)',
+    valores: 'Genera desde 3ª anualidad: Valor en Efectivo, Saldado, Prorrogado',
+    descuentos: 'Mujer: 3 años. No fumador: 2 años. Por volumen SA.',
+    free: ['AV', 'BAM'],
+    paid: ['BIT', 'BAIT (oblig.)', 'BMA', 'DI', 'Adapta', 'AVE'],
+    contratante: 'Persona física o moral (individual o mancomunada)'
+  },
+  {
+    id: 'nuevo-plenitud',
+    name: 'Nuevo Plenitud',
+    type: 'retiro',
+    label: 'Retiro',
+    tagline: 'Seguro dotal para retiro con garantía de capital. El cliente sabe exactamente cuánto recibirá al retirarse: pago único o renta mensual vitalicia.',
+    para_que: 'Prospecto conservador que quiere certeza en su retiro: saber con precisión cuánto tendrá y no depender de rendimientos de mercado. Versión Deducible permite deducir aportaciones fiscalmente.',
+    situaciones: [
+      'Preocupados por retiro y estilo de vida permanente',
+      'Perfil conservador, buscan certeza',
+      'Quieren saber exactamente cuánto tendrán'
+    ],
+    cobertura_basica: 'Supervivencia (retiro): SA en pago único o renta mensual vitalicia. Fallecimiento antes del retiro: SA a beneficiarios.',
+    planes: ['Retiro a edad 55', '60 o 65 años', 'Primas a 15 años o niveladas hasta retiro'],
+    moneda: 'Dólar y UDI',
+    sa_minima: 'USD 50,000 / UDI 150,000',
+    edades: '18 a 55 años (varía por edad retiro)',
+    valores: 'Genera desde 3ª anualidad: Valor en Efectivo, Saldado, Prorrogado',
+    descuentos: 'Por sexo y condición fumador. Por volumen desde USD 100,000 / UDI 300,000.',
+    free: ['AV', 'BAM'],
+    paid: ['BIT / BITC (oblig.)', 'BAIT (oblig.)', 'BMA', 'DI', 'Adapta', 'AVE / AVE CP'],
+    contratante: 'Persona física o moral',
+    beneficio_extra: 'Versión Deducible: aportaciones deducibles de ISR. Renta mensual transferible a designado si fallece durante retiro.'
+  },
+  {
+    id: 'imagina-ser',
+    name: 'Imagina Ser',
+    type: 'retiro',
+    label: 'Retiro',
+    tagline: 'Seguro de retiro con rendimientos sobre fondo acumulado. Flexible en aportaciones, múltiples bolsos de ahorro (deducible, PPR). Para quien quiere crecer su fondo de retiro con tasa mínima garantizada.',
+    para_que: 'Prospecto que quiere construir retiro con mayor flexibilidad: aportar cuando puede (incluyendo ingresos extraordinarios), optimizar carga fiscal con PPR y tener certeza de rendimiento mínimo.',
+    situaciones: [
+      'Buscan mantener estilo de vida en retiro',
+      'Quieren generar y manejar su dinero inteligentemente',
+      'Ingresos extraordinarios esporádicos disponibles',
+      'Poca tolerancia al riesgo'
+    ],
+    cobertura_basica: 'Supervivencia: valor del fondo en pago único o renta mensual vitalicia. Fallecimiento antes del retiro: SA a beneficiarios.',
+    planes: ['Prima Única', 'Pagos Limitados', 'Primas Niveladas', 'Retiro a 60, 65 o 70 años'],
+    moneda: 'Dólar y UDI',
+    sa_minima: 'USD 30,000-50,000 / UDI 75,000-150,000 (según plan)',
+    edades: '18 a 60 años (varía por plan)',
+    valores: 'Valor en efectivo = Fondo IS menos cargo por rescate',
+    descuentos: 'Por tipo de riesgo. Por volumen desde USD 100,000 / UDI 300,000.',
+    free: ['AV', 'BAM'],
+    paid: ['BIT / BITC (oblig., no en Prima Única)', 'BAIT', 'BMA', 'DI', 'Adapta', 'BIT Adapta'],
+    contratante: 'Persona física o moral',
+    rendimiento: '2% mínimo garantizado USD · 1% mínimo garantizado UDI',
+    beneficio_extra: 'Bolso PPR con beneficios fiscales. Traspasos de Plan Privado de Pensiones. Renta mensual transferible.'
+  }
+];
+
+const coberturas = [
+  { grupo: 'Invalidez', icon: '🛡', items: [
+    { abr: 'BIT', def: 'Exención de Pago de Primas por Invalidez Total y Permanente' },
+    { abr: 'BITC', def: 'Exención de Pago de Primas por Invalidez Total y Permanente del Contratante' },
+    { abr: 'BAIT', def: 'Pago de Suma Asegurada por Invalidez Total y Permanente' },
+    { abr: 'BITAE', def: 'Pago de Suma Asegurada y Exención de Primas por Invalidez Total y Permanente' },
+    { abr: 'PIM', def: 'Exención de Primas por Invalidez Total y Permanente o Muerte del Contratante' },
+    { abr: 'PII', def: 'Pérdida del Ingreso por Invalidez Total y Temporal' },
+    { abr: 'CLP', def: 'Cuidados a Largo Plazo' },
+  ]},
+  { grupo: 'Accidente', icon: '⚡', items: [
+    { abr: 'BMA', def: 'Beneficio por Muerte Accidental' },
+    { abr: 'DI', def: 'Doble Indemnización y Cobertura por Accidente' },
+  ]},
+  { grupo: 'Enfermedad', icon: '🏥', items: [
+    { abr: 'AV', def: 'Apoyo en Vida' },
+    { abr: 'BAM', def: 'Asistencia Médica en EU' },
+    { abr: 'PCF', def: 'Protección por Cáncer Femenino' },
+    { abr: 'PEP', def: 'Protección por Complicaciones del Embarazo y Padecimientos Femeninos' },
+  ]},
+  { grupo: 'Fallecimiento adicional', icon: '📋', items: [
+    { abr: 'Adapta', def: 'Protección Adicional por Fallecimiento' },
+    { abr: 'CPA', def: 'Cláusula de Protección Absoluta' },
+    { abr: 'CPAOV', def: 'Cláusula de Protección Absoluta de Largo Plazo' },
+    { abr: 'CPV', def: 'Cláusula de Protección por Viudez' },
+  ]},
+  { grupo: 'Otros beneficios', icon: '✦', items: [
+    { abr: 'AVE', def: 'Aumento de Valor en Efectivo' },
+    { abr: 'AVE CP', def: 'Aumento de Valor en Efectivo a Corto Plazo' },
+    { abr: 'CGC', def: 'Certificado de Garantía de Contratación' },
+    { abr: 'PPS', def: 'Protección Patrimonial SeguBeca' },
+    { abr: 'DES', def: 'Exención del Pago de Primas por Desempleo' },
+  ]},
+];
+
+let currentTab = 'all';
+let openCard = null;
+let searchQuery = '';
+
+const typeConfig = {
+  prot: { color: 'prot-color', badge: 'prot-badge', label: 'Protección' },
+  pa:   { color: 'pa-color',   badge: 'pa-badge',   label: 'Prot. + Ahorro' },
+  ahorro: { color: 'ahorro-color', badge: 'ahorro-badge', label: 'Ahorro' },
+  retiro: { color: 'retiro-color', badge: 'retiro-badge', label: 'Retiro' },
+};
+
+function setTab(tab, el) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  openCard = null;
+  searchQuery = '';
+  render();
+}
+
+function toggleCard(id) {
+  openCard = openCard === id ? null : id;
+  render();
+}
+
+function render() {
+  const main = document.getElementById('main');
+
+  if (currentTab === 'coberturas') {
+    renderCoberturas(main);
+    return;
+  }
+
+  let filtered = products;
+  if (currentTab !== 'all') filtered = products.filter(p => p.type === currentTab);
+  if (searchQuery) filtered = filtered.filter(p =>
+    p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    p.tagline.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  let html = `<div class="search-box"><span class="search-icon">🔍</span><input type="text" placeholder="Buscar producto..." id="search-input" value="${searchQuery}" oninput="onSearch(this.value)"></div>`;
+
+  if (filtered.length === 0) {
+    html += `<div class="empty">Sin resultados para "${searchQuery}"</div>`;
+  }
+
+  const groups = {};
+  filtered.forEach(p => {
+    if (!groups[p.type]) groups[p.type] = [];
+    groups[p.type].push(p);
+  });
+
+  const order = ['prot', 'pa', 'ahorro', 'retiro'];
+  order.forEach(type => {
+    if (!groups[type]) return;
+    const cfg = typeConfig[type];
+    html += `<div class="section-label">${cfg.label}</div>`;
+    groups[type].forEach(p => {
+      const isOpen = openCard === p.id;
+      html += `
+      <div class="card ${p.type} ${isOpen ? 'open' : ''}" onclick="toggleCard('${p.id}')">
+        <div class="card-header">
+          <div class="card-dot ${cfg.color}"></div>
+          <div class="card-name">${p.name}</div>
+          <div class="card-badge ${cfg.badge}">${cfg.label}</div>
+        </div>
+        <div class="card-tagline">${p.tagline}</div>
+        ${!isOpen ? `<div class="card-chevron">▼ ver detalle</div>` : ''}
+        <div class="detail ${isOpen ? 'open' : ''}">
+          <div class="detail-section">
+            <div class="detail-label">¿Para qué sirve?</div>
+            <div class="detail-value">${p.para_que}</div>
+          </div>
+          <div class="detail-section">
+            <div class="detail-label">Situación ideal</div>
+            ${p.situaciones.map(s => `<div class="situacion-item">${s}</div>`).join('')}
+          </div>
+          <div class="detail-section">
+            <div class="detail-label">Cobertura básica</div>
+            <div class="detail-value">${p.cobertura_basica}</div>
+          </div>
+          ${p.rendimiento ? `<div class="detail-section"><div class="detail-label">Rendimiento mínimo garantizado</div><div class="detail-value"><strong>${p.rendimiento}</strong></div></div>` : ''}
+          <div class="detail-section">
+            <div class="detail-label">Datos clave</div>
+            <div class="data-row"><span class="data-key">Moneda</span><span class="data-val">${p.moneda}</span></div>
+            <div class="data-row"><span class="data-key">SA mínima</span><span class="data-val">${p.sa_minima}</span></div>
+            <div class="data-row"><span class="data-key">Edades</span><span class="data-val">${p.edades}</span></div>
+            <div class="data-row"><span class="data-key">Contratante</span><span class="data-val">${p.contratante}</span></div>
+            ${p.contratacion ? `<div class="data-row"><span class="data-key">Contratación</span><span class="data-val">${p.contratacion}</span></div>` : ''}
+            <div class="data-row"><span class="data-key">Descuentos</span><span class="data-val">${p.descuentos}</span></div>
+            <div class="data-row"><span class="data-key">Valores garantizados</span><span class="data-val">${p.valores}</span></div>
+          </div>
+          ${p.planes.length > 0 ? `<div class="detail-section"><div class="detail-label">Planes / Plazos</div><div class="pill-row">${p.planes.map(pl => `<span class="pill">${pl}</span>`).join('')}</div></div>` : ''}
+          <div class="detail-section">
+            <div class="detail-label">Coberturas sin costo <span style="color:var(--muted);font-size:10px;font-family:'DM Mono',monospace;">· toca para ver qué es</span></div>
+            <div class="pill-row">${p.free.map(c => `<span class="pill free" onclick="pillClick('${c}', event)">${c}</span>`).join('')}</div>
+          </div>
+          ${p.paid.length > 0 ? `<div class="detail-section"><div class="detail-label">Coberturas con costo <span style="color:var(--muted);font-size:10px;font-family:'DM Mono',monospace;">· toca para ver qué es</span></div><div class="pill-row">${p.paid.map(c => `<span class="pill paid" onclick="pillClick('${c}', event)">${c}</span>`).join('')}</div></div>` : ''}
+          ${p.beneficio_extra ? `<div class="detail-section"><div class="detail-label">Beneficio estratégico</div><div class="detail-value">${p.beneficio_extra}</div></div>` : ''}
+        </div>
+      </div>`;
+    });
+  });
+
+  main.innerHTML = html;
+  // Restore focus on search if was searching
+  if (searchQuery) {
+    const inp = document.getElementById('search-input');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }
+}
+
+function renderCoberturas(main) {
+  let html = `<div class="search-box"><span class="search-icon">🔍</span><input type="text" placeholder="Buscar abreviatura..." id="search-input" value="${searchQuery}" oninput="onSearch(this.value)"></div>`;
+  html += `<div class="section-label">Glosario de coberturas</div>`;
+  coberturas.forEach(g => {
+    const filtered = g.items.filter(i =>
+      !searchQuery ||
+      i.abr.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      i.def.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+    if (filtered.length === 0) return;
+    html += `<div class="cov-group">
+      <div class="cov-group-header">${g.icon}&nbsp; ${g.grupo}</div>
+      ${filtered.map(i => `<div class="cov-row"><div class="cov-abr">${i.abr}</div><div class="cov-def">${i.def}</div></div>`).join('')}
+    </div>`;
+  });
+  main.innerHTML = html;
+  if (searchQuery) {
+    const inp = document.getElementById('search-input');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }
+}
+
+function onSearch(val) {
+  searchQuery = val;
+  renderWithoutReset();
+}
+
+function renderWithoutReset() {
+  const main = document.getElementById('main');
+  if (currentTab === 'coberturas') { renderCoberturas(main); return; }
+  render();
+}
+
+// Build flat lookup map from coberturas
+const cobLookup = {};
+coberturas.forEach(g => {
+  g.items.forEach(i => {
+    cobLookup[i.abr.toUpperCase()] = { def: i.def, grupo: g.grupo };
+  });
+});
+
+function pillClick(rawAbr, event) {
+  event.stopPropagation();
+  // Strip "(oblig.)", "(no en Prima Única)", etc.
+  const abrs = rawAbr.replace(/\(.*?\)/g, '').split('/').map(s => s.trim().toUpperCase());
+  let found = null;
+  for (const a of abrs) {
+    if (cobLookup[a]) { found = { abr: a, ...cobLookup[a] }; break; }
+  }
+  if (!found) {
+    // try partial match
+    for (const key of Object.keys(cobLookup)) {
+      if (abrs.some(a => key.includes(a) || a.includes(key))) {
+        found = { abr: key, ...cobLookup[key] }; break;
+      }
+    }
+  }
+  if (!found) return;
+  document.getElementById('tt-abr').textContent = found.abr;
+  document.getElementById('tt-grupo').textContent = found.grupo;
+  document.getElementById('tt-def').textContent = found.def;
+  document.getElementById('tooltip-overlay').classList.add('show');
+}
+
+function closeTooltip() {
+  document.getElementById('tooltip-overlay').classList.remove('show');
+}
+
+render();
+</script>
+</body>
+</html>
